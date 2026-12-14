@@ -1,0 +1,17 @@
+{
+  "name": "fitness-club-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
