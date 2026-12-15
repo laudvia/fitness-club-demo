@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { cats, icons, day, date, total, money, lookup } from "./model.mjs";
 import { Form, Chart } from "./wallet.jsx";
+import { Booking } from "./booking.jsx";
 const key = "fitness.tracker.v1";
 function App() {
   const [rows, store] = useState(() => {
@@ -34,6 +35,7 @@ function App() {
   }, []);
   const current = rows.find((x) => page === "#item" + x.id),
     analysis = page === "#analysis";
+  const training = page === "#training";
   const related = current ? lookup(rows, "", current.cat) : [];
   const list = current
     ? related.filter((x) => x !== current)
@@ -92,7 +94,30 @@ function App() {
               ? "Анализ"
               : ""}
         </div>
-        {!analysis && !current && (
+        {!current && (
+          <nav className="app-nav" aria-label="Разделы приложения">
+            <button
+              aria-current={training ? "page" : undefined}
+              onClick={() => nav("training")}
+            >
+              Тренировки
+            </button>
+            <button
+              aria-current={!training && !analysis ? "page" : undefined}
+              onClick={() => nav("list")}
+            >
+              Расходы
+            </button>
+            <button
+              aria-current={analysis ? "page" : undefined}
+              onClick={() => nav("analysis")}
+            >
+              Анализ
+            </button>
+          </nav>
+        )}
+        {training && <h1>Запись на тренировку</h1>}
+        {!training && !analysis && !current && (
           <>
             <h1>
               Расходы
@@ -121,7 +146,9 @@ function App() {
         )}
       </header>
       {warning && <p>Не удалось сохранить данные на устройстве.</p>}
-      {analysis ? (
+      {training ? (
+        <Booking />
+      ) : analysis ? (
         <Chart rows={rows} />
       ) : (
         <main>
@@ -187,7 +214,8 @@ function App() {
                     ×
                   </button>
                 </div>
-                <button onClick={() => nav("list")}>▣　 Fitness Tracker</button>
+                <button onClick={() => nav("training")}>Тренировки</button>
+                <button onClick={() => nav("list")}>▣　 Расходы</button>
                 <button onClick={() => nav("analysis")}>◷　 Анализ</button>
               </>
             ) : modal === "filter" ? (
